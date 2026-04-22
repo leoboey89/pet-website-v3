@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journal — Kindred</title>
+    <meta
+      name="description"
+      content="Stories, tips and insights from Kindred. Explore nutrition guides, behind-the-brand features, and recipes for your companion."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* ============================================================
+         JOURNAL LISTING PAGE — Page-specific styles
+         ============================================================ */
+
+      /* Hero */
+      .journal-hero {
+        padding: calc(var(--nav-height) + 80px) 0 var(--space-3xl);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: var(--color-bg-warm);
+      }
+      .journal-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 30% 50%, rgba(196, 145, 94, 0.08) 0%, transparent 55%),
+          radial-gradient(ellipse at 70% 30%, rgba(217, 183, 140, 0.06) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .journal-hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+      }
+      .journal-hero .section-title {
+        font-size: clamp(3rem, 7vw, 5rem);
+        margin-bottom: var(--space-md);
+      }
+      .journal-hero-breadcrumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--color-text-muted);
+        margin-bottom: var(--space-xl);
+      }
+      .journal-hero-breadcrumb a {
+        color: var(--color-accent);
+        transition: color 0.3s;
+      }
+      .journal-hero-breadcrumb a:hover {
+        color: var(--color-accent-dark);
+      }
+      .journal-hero-subtitle {
+        font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+        color: var(--color-text-soft);
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      /* Filter bar */
+      .journal-filter-bar {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: var(--space-2xl) 0 var(--space-xl);
+        flex-wrap: wrap;
+      }
+
+      /* Article grid — 3-column like collection-grid */
+      .journal-listing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(1rem, 2.5vw, 1.5rem);
+        padding-bottom: var(--space-3xl);
+      }
+      @media (max-width: 900px) {
+        .journal-listing-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .journal-listing-grid {
+          grid-template-columns: 1fr;
+          max-width: 460px;
+          margin: 0 auto;
+        }
+      }
+
+      /* Journal card link wrapper */
+      .journal-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      /* Journal card — listing variant */
+      .journal-listing-grid .journal-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .journal-listing-grid .journal-image {
+        aspect-ratio: 16/10;
+        overflow: hidden;
+      }
+      .journal-listing-grid .journal-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease-out-expo);
+      }
+      .journal-listing-grid .journal-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .journal-listing-grid .journal-meta {
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cursor follower -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+      <!-- Announcement bar -->
+      <div class="announcement-bar">
+        <p>
+          Free delivery over RM 80 on our shop
+          <a href="https://shop.kindred.my" target="_blank" rel="noopener"
+            >Shop now &#8599;</a
+          >
+        </p>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">kindred</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="foods.html" class="nav-link" data-magnetic>Our Foods</a></li>
+          <li><a href="story.html" class="nav-link" data-magnetic>Our Story</a></li>
+          <li>
+            <a href="index.html#standards" class="nav-link" data-magnetic>Standards</a>
+          </li>
+          <li><a href="journal.html" class="nav-link active" data-magnetic>Journal</a></li>
+          <li>
+            <a href="index.html#stockists" class="nav-link" data-magnetic>Where to Buy</a>
+          </li>
+          <li><a href="index.html#contact" class="nav-link" data-magnetic>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" data-magnetic>EN / 中文</button>
+          <a
+            href="https://shop.kindred.my"
+            class="nav-shop-btn"
+            target="_blank"
+            rel="noopener"
+            data-magnetic
+          >
+            Shop &#8599;
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <ul class="mobile-nav-links">
+          <li>
+            <a href="foods.html" class="mobile-link"
+              ><span class="mobile-link-num">01</span>Our Foods</a
+            >
+          </li>
+          <li>
+            <a href="story.html" class="mobile-link"
+              ><span class="mobile-link-num">02</span>Our Story</a
+            >
+          </li>
+          <li>
+            <a href="index.html#standards" class="mobile-link"
+              ><span class="mobile-link-num">03</span>Standards</a
+            >
+          </li>
+          <li>
+            <a href="journal.html" class="mobile-link"
+              ><span class="mobile-link-num">04</span>Journal</a
+            >
+          </li>
+          <li>
+            <a href="index.html#stockists" class="mobile-link"
+              ><span class="mobile-link-num">05</span>Where to Buy</a
+            >
+          </li>
+          <li>
+            <a href="index.html#contact" class="mobile-link"
+              ><span class="mobile-link-num">06</span>Contact</a
+            >
+          </li>
+        </ul>
+        <div class="mobile-menu-footer">
+          <a
+            href="https://shop.kindred.my"
+            class="mobile-shop-btn"
+            target="_blank"
+            rel="noopener"
+            >Visit Shop &#8599;</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ========== JOURNAL HERO ========== -->
+      <section class="journal-hero">
+        <div class="container">
+          <div class="journal-hero-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&rsaquo;</span>
+            <span>Journal</span>
+          </div>
+          <span class="section-label">Journal</span>
+          <h1 class="section-title">
+            Stories, tips & <em>insights</em>
+          </h1>
+          <p class="journal-hero-subtitle">
+            Practical nutrition advice, behind-the-scenes stories, and guides
+            to help you make the best choices for your companion.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== FILTER + ARTICLE GRID ========== -->
+      <section class="featured-products">
+        <div class="container">
+          <div class="journal-filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nutrition">Nutrition</button>
+            <button class="filter-btn" data-filter="brand">Behind the Brand</button>
+            <button class="filter-btn" data-filter="guides">Guides</button>
+            <button class="filter-btn" data-filter="recipes">Recipes</button>
+          </div>
+
+          <div class="journal-listing-grid">
+            <!-- Article 1 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="nutrition">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=500&q=80&auto=format&fit=crop"
+                      alt="Why Slow-Baking Makes All the Difference"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Nutrition</span>
+                  <h3 class="journal-title">Why Slow-Baking Makes All the Difference</h3>
+                  <div class="journal-meta">
+                    <span>8 min read</span>
+                    <span>Mar 2026</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <!-- Article 2 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="brand">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=500&q=80&auto=format&fit=crop"
+                      alt="Duck vs Chicken: Which Protein Is Right?"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Behind the Brand</span>
+                  <h3 class="journal-title">Duck vs Chicken: Which Protein Is Right?</h3>
+                  <div class="journal-meta">
+                    <span>5 min read</span>
+                    <span>Feb 2026</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <!-- Article 3 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="guides">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=500&q=80&auto=format&fit=crop"
+                      alt="How Much Should You Feed Your Puppy?"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Guides</span>
+                  <h3 class="journal-title">How Much Should You Feed Your Puppy?</h3>
+                  <div class="journal-meta">
+                    <span>6 min read</span>
+                    <span>Jan 2026</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <!-- Article 4 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="nutrition">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=500&q=80&auto=format&fit=crop"
+                      alt="The Truth About Grain-Free Diets"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Nutrition</span>
+                  <h3 class="journal-title">The Truth About Grain-Free Diets</h3>
+                  <div class="journal-meta">
+                    <span>7 min read</span>
+                    <span>Dec 2025</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <!-- Article 5 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="brand">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=500&q=80&auto=format&fit=crop"
+                      alt="Meet Our Farmers: Where Ingredients Come From"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Behind the Brand</span>
+                  <h3 class="journal-title">Meet Our Farmers: Where Ingredients Come From</h3>
+                  <div class="journal-meta">
+                    <span>10 min read</span>
+                    <span>Nov 2025</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <!-- Article 6 -->
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up" data-category="guides">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80&auto=format&fit=crop"
+                      alt="5 Signs Your Dog Needs a Diet Change"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Guides</span>
+                  <h3 class="journal-title">5 Signs Your Dog Needs a Diet Change</h3>
+                  <div class="journal-meta">
+                    <span>4 min read</span>
+                    <span>Oct 2025</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">K</span>
+              <span class="logo-text">kindred</span>
+            </a>
+            <p class="footer-tagline">Real food for real companions.</p>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="foods.html">Our Foods</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="index.html#standards">Our Standards</a></li>
+                <li><a href="journal.html">Journal</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#stockists">Where to Buy</a></li>
+                <li><a href="calculator.html">Feeding Calculator</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Online Store &#8599;</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Subscribe & Save &#8599;</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Kindred Pet Food Sdn Bhd. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

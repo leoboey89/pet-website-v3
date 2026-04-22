@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Slow-Baking Makes All the Difference — Kindred Journal</title>
+    <meta
+      name="description"
+      content="Discover why slow-baking preserves more nutrients than traditional extrusion, and how it creates a better texture and taste for your dog."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* ============================================================
+         ARTICLE PAGE — Editorial long-form layout
+         ============================================================ */
+
+      /* Breadcrumb */
+      .article-breadcrumb {
+        padding: calc(var(--nav-height) + 48px) 0 0;
+      }
+      .article-breadcrumb-list {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--color-text-muted);
+        list-style: none;
+        flex-wrap: wrap;
+      }
+      .article-breadcrumb-list a {
+        color: var(--color-text-soft);
+        transition: color 0.3s;
+      }
+      .article-breadcrumb-list a:hover {
+        color: var(--color-accent);
+      }
+      .article-breadcrumb-sep {
+        color: var(--color-border);
+        font-size: 0.65rem;
+      }
+      .article-breadcrumb-current {
+        color: var(--color-text);
+        font-weight: 500;
+      }
+
+      /* Article header */
+      .article-header {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: var(--space-2xl) 0 var(--space-xl);
+        text-align: center;
+      }
+      .article-category-tag {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-accent);
+        background: rgba(196, 145, 94, 0.1);
+        padding: 6px 16px;
+        border-radius: 100px;
+        margin-bottom: var(--space-lg);
+      }
+      .article-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: var(--space-lg);
+        color: var(--color-text);
+      }
+      .article-meta {
+        font-size: 0.88rem;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+      }
+
+      /* Hero image */
+      .article-hero-image {
+        max-width: 760px;
+        margin: 0 auto var(--space-3xl);
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+      }
+      .article-hero-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+
+      /* Article body */
+      .article-body {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-bottom: var(--space-4xl);
+      }
+      .article-body p {
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--color-text-soft);
+        margin-bottom: var(--space-xl);
+      }
+      .article-body h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: var(--color-text);
+        margin-top: var(--space-3xl);
+        margin-bottom: var(--space-lg);
+      }
+      .article-body blockquote {
+        position: relative;
+        margin: var(--space-3xl) 0;
+        padding: var(--space-2xl) var(--space-2xl) var(--space-2xl) var(--space-3xl);
+        background: var(--color-bg-warm);
+        border-radius: var(--radius-xl);
+        border-left: 3px solid var(--color-accent);
+      }
+      .article-body blockquote p {
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+        font-style: italic;
+        line-height: 1.6;
+        color: var(--color-text);
+        margin-bottom: 0;
+      }
+      .article-body blockquote cite {
+        display: block;
+        margin-top: var(--space-md);
+        font-family: var(--font-body);
+        font-size: 0.82rem;
+        font-style: normal;
+        color: var(--color-text-muted);
+        letter-spacing: 0.02em;
+      }
+
+      /* Related sections */
+      .article-related {
+        padding: var(--space-4xl) 0;
+        border-top: 1px solid var(--color-border);
+      }
+      .article-related .section-label {
+        margin-bottom: var(--space-md);
+      }
+      .article-related .section-title {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        margin-bottom: var(--space-2xl);
+      }
+
+      /* Related products grid */
+      .related-products-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(1rem, 2.5vw, 1.5rem);
+      }
+      @media (max-width: 560px) {
+        .related-products-grid {
+          grid-template-columns: 1fr;
+          max-width: 460px;
+          margin: 0 auto;
+        }
+      }
+
+      /* More articles grid */
+      .more-articles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(1rem, 2.5vw, 1.5rem);
+      }
+      @media (max-width: 560px) {
+        .more-articles-grid {
+          grid-template-columns: 1fr;
+          max-width: 460px;
+          margin: 0 auto;
+        }
+      }
+
+      /* Journal card link wrapper */
+      .journal-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cursor follower -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+      <!-- Announcement bar -->
+      <div class="announcement-bar">
+        <p>
+          Free delivery over RM 80 on our shop
+          <a href="https://shop.kindred.my" target="_blank" rel="noopener"
+            >Shop now &#8599;</a
+          >
+        </p>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">kindred</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="foods.html" class="nav-link" data-magnetic>Our Foods</a></li>
+          <li><a href="story.html" class="nav-link" data-magnetic>Our Story</a></li>
+          <li>
+            <a href="index.html#standards" class="nav-link" data-magnetic>Standards</a>
+          </li>
+          <li><a href="journal.html" class="nav-link active" data-magnetic>Journal</a></li>
+          <li>
+            <a href="index.html#stockists" class="nav-link" data-magnetic>Where to Buy</a>
+          </li>
+          <li><a href="index.html#contact" class="nav-link" data-magnetic>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" data-magnetic>EN / 中文</button>
+          <a
+            href="https://shop.kindred.my"
+            class="nav-shop-btn"
+            target="_blank"
+            rel="noopener"
+            data-magnetic
+          >
+            Shop &#8599;
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <ul class="mobile-nav-links">
+          <li>
+            <a href="foods.html" class="mobile-link"
+              ><span class="mobile-link-num">01</span>Our Foods</a
+            >
+          </li>
+          <li>
+            <a href="story.html" class="mobile-link"
+              ><span class="mobile-link-num">02</span>Our Story</a
+            >
+          </li>
+          <li>
+            <a href="index.html#standards" class="mobile-link"
+              ><span class="mobile-link-num">03</span>Standards</a
+            >
+          </li>
+          <li>
+            <a href="journal.html" class="mobile-link"
+              ><span class="mobile-link-num">04</span>Journal</a
+            >
+          </li>
+          <li>
+            <a href="index.html#stockists" class="mobile-link"
+              ><span class="mobile-link-num">05</span>Where to Buy</a
+            >
+          </li>
+          <li>
+            <a href="index.html#contact" class="mobile-link"
+              ><span class="mobile-link-num">06</span>Contact</a
+            >
+          </li>
+        </ul>
+        <div class="mobile-menu-footer">
+          <a
+            href="https://shop.kindred.my"
+            class="mobile-shop-btn"
+            target="_blank"
+            rel="noopener"
+            >Visit Shop &#8599;</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ========== BREADCRUMB ========== -->
+      <nav class="article-breadcrumb">
+        <div class="container">
+          <ol class="article-breadcrumb-list">
+            <li><a href="index.html">Home</a></li>
+            <li class="article-breadcrumb-sep">&rsaquo;</li>
+            <li><a href="journal.html">Journal</a></li>
+            <li class="article-breadcrumb-sep">&rsaquo;</li>
+            <li class="article-breadcrumb-current">Why Slow-Baking Makes All the Difference</li>
+          </ol>
+        </div>
+      </nav>
+
+      <!-- ========== ARTICLE HEADER ========== -->
+      <div class="container">
+        <header class="article-header">
+          <span class="article-category-tag">Nutrition</span>
+          <h1 class="article-title">Why Slow-Baking Makes All the Difference</h1>
+          <p class="article-meta">
+            8 min read &middot; March 2026 &middot; By Dr. Sarah Chen, Pet Nutritionist
+          </p>
+        </header>
+
+        <!-- ========== HERO IMAGE ========== -->
+        <div class="article-hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=1200&q=80&auto=format&fit=crop"
+            alt="Slow-baked pet food process"
+          />
+        </div>
+
+        <!-- ========== ARTICLE BODY ========== -->
+        <article class="article-body">
+          <p>
+            Walk down the pet food aisle of any supermarket in Malaysia and you will find row after
+            row of kibble that looks and feels remarkably similar. Almost all of it is made the same
+            way: ingredients are ground into a slurry, forced through an extruder at extreme
+            temperatures and pressures, then puffed into uniform shapes. The process is fast,
+            efficient, and cheap. It is also one of the most destructive things you can do to
+            whole-food ingredients.
+          </p>
+
+          <h2>The Problem with Extrusion</h2>
+
+          <p>
+            Traditional extrusion subjects ingredients to temperatures above 150 degrees Celsius for
+            only seconds at a time. While this is enough to cook the starch and sterilise the mix,
+            it comes at a significant nutritional cost. Heat-sensitive vitamins such as B1 (thiamine)
+            and vitamin C can lose up to 50 percent of their potency. Amino acid profiles are
+            degraded. The natural enzymes in raw meat that aid digestion are largely destroyed. What
+            emerges from the extruder is a nutritionally diminished product that must be sprayed with
+            synthetic vitamin coatings and flavour enhancers to meet minimum standards.
+          </p>
+
+          <p>
+            More concerning is what happens to the proteins. The Maillard reaction, accelerated by
+            extreme heat, can create advanced glycation end-products (AGEs) that have been linked to
+            inflammation and oxidative stress in both humans and companion animals. Studies published
+            in the <em>Journal of Animal Science</em> have shown that extruded diets contain
+            significantly higher levels of AGEs compared to gently cooked alternatives.
+          </p>
+
+          <blockquote>
+            <p>
+              Slow-baking is not a marketing gimmick. It is a fundamentally different way of
+              treating ingredients, one that respects the nutritional integrity of every component
+              in the recipe.
+            </p>
+            <cite>Dr. Sarah Chen, Kindred Head of Nutrition</cite>
+          </blockquote>
+
+          <h2>How Slow-Baking Works Differently</h2>
+
+          <p>
+            At Kindred, every batch is baked at a controlled temperature between 85 and 95 degrees
+            Celsius for up to 45 minutes. This gentler approach allows proteins to denature slowly
+            and evenly, starches to gelatinise for better digestibility, and natural flavours to
+            develop without the need for artificial palatants. Independent lab testing of our
+            Free-Range Duck Recipe showed 28 percent higher retention of B-complex vitamins and
+            34 percent lower AGE levels compared to a leading extruded brand at the same price point.
+          </p>
+
+          <h2>Texture That Dogs Actually Prefer</h2>
+
+          <p>
+            Beyond nutrition, slow-baking produces a denser, more biscuit-like kibble with a
+            satisfying crunch. Because the food is not puffed with air, each piece contains more
+            actual nutrition per gram. Dogs tend to chew slow-baked food more thoroughly, which
+            supports dental health and slows eating speed, reducing the risk of bloat in larger
+            breeds. In palatability trials conducted across 120 dogs of various breeds, 78 percent
+            showed a clear preference for slow-baked kibble over extruded alternatives when both
+            were offered side by side.
+          </p>
+
+          <h2>Why It Matters for Your Companion</h2>
+
+          <p>
+            The choice between extrusion and slow-baking is not simply a manufacturing detail. It is
+            a decision about whether convenience for the producer or nutrition for the animal takes
+            priority. Slow-baking costs more. It takes longer. The equipment is more specialised and
+            the batch sizes are smaller. But the result is food that delivers on the promise printed
+            on the bag: real, whole-food nutrition that your companion can actually absorb and use.
+            Because what good is a list of premium ingredients if the cooking process strips them of
+            the very nutrients that make them valuable?
+          </p>
+        </article>
+      </div>
+
+      <!-- ========== RELATED PRODUCTS ========== -->
+      <section class="article-related">
+        <div class="container">
+          <span class="section-label reveal-up">Recommended</span>
+          <h2 class="section-title reveal-up">Related Products</h2>
+          <div class="related-products-grid">
+            <article class="product-card reveal-up">
+              <div class="product-image">
+                <div class="img-container">
+                  <img
+                    src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80&auto=format&fit=crop"
+                    alt="Free-Range Duck Recipe dog food"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-hover-info">
+                  <span>Duck + Sweet Potato + Blueberry</span>
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-tags">
+                  <span class="tag">All Life Stages</span>
+                  <span class="tag">Grain-Free</span>
+                </div>
+                <h3 class="product-name">Free-Range Duck Recipe</h3>
+                <p class="product-excerpt">
+                  Slow-baked with New Zealand duck, sweet potato, and wild
+                  blueberries for a complete, balanced meal.
+                </p>
+                <div class="product-actions">
+                  <a href="product.html" class="btn btn-sm btn-outline"
+                    >View Details &rarr;</a
+                  >
+                  <a
+                    href="https://shop.kindred.my"
+                    class="btn btn-sm btn-dark"
+                    target="_blank"
+                    rel="noopener"
+                    >Shop &#8599;</a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card reveal-up">
+              <div class="product-image">
+                <div class="img-container">
+                  <img
+                    src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=500&q=80&auto=format&fit=crop"
+                    alt="Wild-Caught Salmon Recipe dog food"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="product-hover-info">
+                  <span>Wild Salmon + Quinoa + Kale</span>
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-tags">
+                  <span class="tag">Adult</span>
+                  <span class="tag">Skin &amp; Coat</span>
+                </div>
+                <h3 class="product-name">Wild-Caught Salmon Recipe</h3>
+                <p class="product-excerpt">
+                  Pacific salmon with quinoa and kale, rich in omega-3 for
+                  healthy skin and a glossy coat.
+                </p>
+                <div class="product-actions">
+                  <a href="product.html" class="btn btn-sm btn-outline"
+                    >View Details &rarr;</a
+                  >
+                  <a
+                    href="https://shop.kindred.my"
+                    class="btn btn-sm btn-dark"
+                    target="_blank"
+                    rel="noopener"
+                    >Shop &#8599;</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MORE ARTICLES ========== -->
+      <section class="article-related" style="background: var(--color-bg-warm);">
+        <div class="container">
+          <span class="section-label reveal-up">Keep Reading</span>
+          <h2 class="section-title reveal-up">More Articles</h2>
+          <div class="more-articles-grid">
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=500&q=80&auto=format&fit=crop"
+                      alt="Duck vs Chicken: Which Protein Is Right?"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Behind the Brand</span>
+                  <h3 class="journal-title">Duck vs Chicken: Which Protein Is Right?</h3>
+                  <div class="journal-meta">
+                    <span>5 min read</span>
+                    <span>Feb 2026</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+
+            <a href="article.html" class="journal-card-link">
+              <article class="journal-card reveal-up">
+                <div class="journal-image">
+                  <div class="img-container">
+                    <img
+                      src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=500&q=80&auto=format&fit=crop"
+                      alt="How Much Should You Feed Your Puppy?"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div class="journal-content">
+                  <span class="journal-category">Guides</span>
+                  <h3 class="journal-title">How Much Should You Feed Your Puppy?</h3>
+                  <div class="journal-meta">
+                    <span>6 min read</span>
+                    <span>Jan 2026</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">K</span>
+              <span class="logo-text">kindred</span>
+            </a>
+            <p class="footer-tagline">Real food for real companions.</p>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="foods.html">Our Foods</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="index.html#standards">Our Standards</a></li>
+                <li><a href="journal.html">Journal</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#stockists">Where to Buy</a></li>
+                <li><a href="calculator.html">Feeding Calculator</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Online Store &#8599;</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Subscribe & Save &#8599;</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Kindred Pet Food Sdn Bhd. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

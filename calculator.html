@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feeding Calculator — Kindred</title>
+    <meta
+      name="description"
+      content="Find out how much Kindred food your pet needs each day. Enter your pet's weight, life stage, and activity level for a personalised feeding recommendation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* ============================================================
+         CALCULATOR PAGE — Page-specific styles
+         ============================================================ */
+
+      /* Hero — compact editorial */
+      .calc-hero {
+        padding: calc(var(--nav-height) + 80px) 0 var(--space-3xl);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .calc-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 50% 30%, rgba(196, 145, 94, 0.06) 0%, transparent 55%),
+          radial-gradient(ellipse at 30% 70%, rgba(217, 183, 140, 0.04) 0%, transparent 50%);
+        z-index: -1;
+      }
+      .calc-hero .section-label {
+        margin-bottom: var(--space-md);
+      }
+      .calc-hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.6rem, 6vw, 4.2rem);
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin-bottom: var(--space-lg);
+      }
+      .calc-hero-title em {
+        font-style: italic;
+        color: var(--color-accent);
+      }
+      .calc-hero-subtitle {
+        font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+        color: var(--color-text-soft);
+        max-width: 480px;
+        margin: 0 auto;
+        line-height: 1.75;
+      }
+
+      /* Calculator form */
+      .calc-section {
+        padding: 0 0 var(--space-3xl);
+      }
+      .calc-form-wrapper {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: clamp(2rem, 5vw, 3rem);
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-2xl);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Pet type toggle */
+      .pet-type-group {
+        margin-bottom: var(--space-xl);
+      }
+      .pet-type-group label.field-label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-bottom: 10px;
+      }
+      .pet-type-options {
+        display: flex;
+        gap: 10px;
+      }
+      .pet-type-options input[type="radio"] {
+        display: none;
+      }
+      .pet-type-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 24px;
+        border: 1.5px solid var(--color-border);
+        border-radius: var(--radius);
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.4s var(--ease-out-expo);
+        background: var(--color-bg-cream);
+        user-select: none;
+      }
+      .pet-type-btn:hover {
+        border-color: var(--color-accent-soft);
+      }
+      .pet-type-btn svg {
+        width: 22px;
+        height: 22px;
+        opacity: 0.5;
+        transition: opacity 0.3s;
+      }
+      .pet-type-options input[type="radio"]:checked + .pet-type-btn {
+        border-color: var(--color-accent);
+        background: var(--color-accent-glow);
+        color: var(--color-accent-dark);
+        box-shadow: 0 0 0 3px var(--color-accent-glow);
+      }
+      .pet-type-options input[type="radio"]:checked + .pet-type-btn svg {
+        opacity: 1;
+      }
+
+      /* Form fields */
+      .calc-field {
+        margin-bottom: var(--space-xl);
+      }
+      .calc-field label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        margin-bottom: 8px;
+      }
+      .calc-field input,
+      .calc-field select {
+        width: 100%;
+        padding: 16px 20px;
+        border: 1.5px solid var(--color-border);
+        border-radius: var(--radius);
+        font-size: 0.92rem;
+        background: var(--color-bg-cream);
+        transition: border-color 0.3s, box-shadow 0.3s;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+      .calc-field input:focus,
+      .calc-field select:focus {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 3px var(--color-accent-glow);
+      }
+      .calc-field select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237A756E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 18px center;
+        padding-right: 48px;
+      }
+      .weight-input-wrap {
+        position: relative;
+      }
+      .weight-input-wrap .unit-label {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        pointer-events: none;
+      }
+      .weight-input-wrap input {
+        padding-right: 52px;
+      }
+
+      /* Remove number input spinners */
+      .calc-field input[type="number"]::-webkit-inner-spin-button,
+      .calc-field input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .calc-field input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      /* Calculate button */
+      .calc-submit {
+        width: 100%;
+        justify-content: center;
+        padding: 18px 28px;
+        font-size: 0.95rem;
+        margin-top: var(--space-sm);
+      }
+
+      /* Results section */
+      .calc-results {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: var(--space-3xl) 0;
+        opacity: 0;
+        transform: translateY(32px);
+        visibility: hidden;
+        transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo), visibility 0.8s;
+      }
+      .calc-results.visible {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+      }
+
+      .result-summary {
+        text-align: center;
+        margin-bottom: var(--space-3xl);
+      }
+      .result-summary p {
+        font-size: clamp(1rem, 1.6vw, 1.15rem);
+        color: var(--color-text-soft);
+        margin-bottom: var(--space-md);
+      }
+      .result-amount {
+        font-family: var(--font-display);
+        font-size: clamp(3.5rem, 8vw, 5.5rem);
+        font-weight: 500;
+        color: var(--color-accent);
+        line-height: 1;
+        margin-bottom: var(--space-sm);
+      }
+      .result-amount .unit {
+        font-size: 0.35em;
+        color: var(--color-text-soft);
+        font-weight: 400;
+        margin-left: 4px;
+      }
+      .result-label {
+        font-size: 0.82rem;
+        color: var(--color-text-muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* Recommendation cards */
+      .recommendations-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        font-weight: 500;
+        text-align: center;
+        margin-bottom: var(--space-2xl);
+      }
+      .recommendations-heading em {
+        font-style: italic;
+        color: var(--color-accent);
+      }
+      .recommendations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-lg);
+      }
+      @media (max-width: 768px) {
+        .recommendations-grid {
+          grid-template-columns: 1fr;
+          max-width: 400px;
+          margin: 0 auto;
+        }
+      }
+
+      .rec-card {
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+        box-shadow: var(--shadow-sm);
+      }
+      .rec-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--color-accent);
+      }
+      .rec-card-img {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+      }
+      .rec-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s var(--ease-out-expo);
+      }
+      .rec-card:hover .rec-card-img img {
+        transform: scale(1.06);
+      }
+      .rec-card-body {
+        padding: var(--space-xl);
+      }
+      .rec-card-tag {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        padding: 4px 12px;
+        background: var(--color-bg-warm);
+        border-radius: 100px;
+        color: var(--color-text-soft);
+        margin-bottom: 10px;
+      }
+      .rec-card-name {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .rec-card-desc {
+        font-size: 0.84rem;
+        color: var(--color-text-soft);
+        line-height: 1.65;
+        margin-bottom: var(--space-lg);
+      }
+      .rec-card .btn-sm {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Disclaimer */
+      .calc-disclaimer {
+        text-align: center;
+        padding: var(--space-xl) 0 var(--space-3xl);
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .calc-disclaimer p {
+        font-size: 0.82rem;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+        padding: var(--space-lg) var(--space-xl);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-bg-cream);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+      <div class="announcement-bar">
+        <p>
+          Free delivery over RM 80 on our shop
+          <a href="https://shop.kindred.my" target="_blank" rel="noopener"
+            >Shop now &#8599;</a
+          >
+        </p>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">kindred</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="foods.html" class="nav-link">Our Foods</a></li>
+          <li><a href="story.html" class="nav-link">Our Story</a></li>
+          <li><a href="index.html#standards" class="nav-link">Standards</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="index.html#stockists" class="nav-link">Where to Buy</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch">EN / &#20013;&#25991;</button>
+          <a
+            href="https://shop.kindred.my"
+            class="nav-shop-btn"
+            target="_blank"
+            rel="noopener"
+          >
+            Shop &#8599;
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <ul class="mobile-nav-links">
+          <li>
+            <a href="foods.html" class="mobile-link"
+              ><span class="mobile-link-num">01</span>Our Foods</a
+            >
+          </li>
+          <li>
+            <a href="story.html" class="mobile-link"
+              ><span class="mobile-link-num">02</span>Our Story</a
+            >
+          </li>
+          <li>
+            <a href="index.html#standards" class="mobile-link"
+              ><span class="mobile-link-num">03</span>Standards</a
+            >
+          </li>
+          <li>
+            <a href="journal.html" class="mobile-link"
+              ><span class="mobile-link-num">04</span>Journal</a
+            >
+          </li>
+          <li>
+            <a href="index.html#stockists" class="mobile-link"
+              ><span class="mobile-link-num">05</span>Where to Buy</a
+            >
+          </li>
+          <li>
+            <a href="index.html#contact" class="mobile-link"
+              ><span class="mobile-link-num">06</span>Contact</a
+            >
+          </li>
+        </ul>
+        <div class="mobile-menu-footer">
+          <a
+            href="https://shop.kindred.my"
+            class="mobile-shop-btn"
+            target="_blank"
+            rel="noopener"
+            >Visit Shop &#8599;</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero -->
+      <section class="calc-hero">
+        <div class="container">
+          <span class="section-label">Feeding Calculator</span>
+          <h1 class="calc-hero-title">
+            How much should <em>you</em> feed?
+          </h1>
+          <p class="calc-hero-subtitle">
+            Enter your pet's details for a personalised daily recommendation.
+          </p>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section class="calc-section">
+        <div class="container">
+          <div class="calc-form-wrapper">
+            <form id="feedingCalcForm" novalidate>
+              <!-- Pet type -->
+              <div class="pet-type-group">
+                <label class="field-label">Pet type</label>
+                <div class="pet-type-options">
+                  <input type="radio" id="petDog" name="petType" value="dog" checked />
+                  <label for="petDog" class="pet-type-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 5.172C10 3.782 8.884 2.5 7.5 2.5c-1.08 0-2.09.7-2.39 1.74L3 12h2l1 8h4l1-5h2l1 5h4l1-8h2l-2.11-7.76C18.59 3.2 17.58 2.5 16.5 2.5c-1.384 0-2.5 1.282-2.5 2.672"/>
+                    </svg>
+                    Dog
+                  </label>
+                  <input type="radio" id="petCat" name="petType" value="cat" />
+                  <label for="petCat" class="pet-type-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5c-1.2-2.4-3.3-3-4.5-3C6 2 4 3.2 4 5.5c0 1.3.5 2.1 1 3 .5.8 1 1.5 1 2.5v6a3 3 0 003 3h6a3 3 0 003-3v-6c0-1 .5-1.7 1-2.5s1-1.7 1-3C20 3.2 18 2 16.5 2c-1.2 0-3.3.6-4.5 3z"/>
+                      <path d="M10 15h4"/>
+                    </svg>
+                    Cat
+                  </label>
+                </div>
+              </div>
+
+              <!-- Weight -->
+              <div class="calc-field">
+                <label for="petWeight">Weight</label>
+                <div class="weight-input-wrap">
+                  <input
+                    type="number"
+                    id="petWeight"
+                    name="petWeight"
+                    min="0.5"
+                    max="100"
+                    step="0.1"
+                    placeholder="e.g. 12"
+                    required
+                  />
+                  <span class="unit-label">kg</span>
+                </div>
+              </div>
+
+              <!-- Life stage -->
+              <div class="calc-field">
+                <label for="lifeStage">Life stage</label>
+                <select id="lifeStage" name="lifeStage" required>
+                  <option value="" disabled selected>Select life stage</option>
+                  <option value="puppy">Puppy</option>
+                  <option value="adult">Adult</option>
+                  <option value="senior">Senior</option>
+                </select>
+              </div>
+
+              <!-- Activity level -->
+              <div class="calc-field">
+                <label for="activityLevel">Activity level</label>
+                <select id="activityLevel" name="activityLevel" required>
+                  <option value="" disabled selected>Select activity level</option>
+                  <option value="low">Low</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="active">Active</option>
+                  <option value="very-active">Very Active</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary calc-submit">
+                <span>Calculate</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Results -->
+          <div class="calc-results" id="calcResults">
+            <div class="result-summary">
+              <p>Your pet needs approximately</p>
+              <div class="result-amount">
+                <span id="resultNumber">0</span><span class="unit">g/day</span>
+              </div>
+              <p class="result-label">Daily feeding recommendation</p>
+            </div>
+
+            <h3 class="recommendations-heading">
+              Recommended <em>recipes</em> for your pet
+            </h3>
+            <div class="recommendations-grid">
+              <article class="rec-card">
+                <div class="rec-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&q=80&auto=format&fit=crop"
+                    alt="Free-range duck recipe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="rec-card-body">
+                  <span class="rec-card-tag">Best Seller</span>
+                  <h4 class="rec-card-name">Free-Range Duck Recipe</h4>
+                  <p class="rec-card-desc">
+                    Slow-baked with New Zealand duck, sweet potato, and wild blueberries.
+                  </p>
+                  <a href="product.html" class="btn btn-sm btn-outline">View Details &rarr;</a>
+                </div>
+              </article>
+              <article class="rec-card">
+                <div class="rec-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=400&q=80&auto=format&fit=crop"
+                    alt="Wild-caught salmon recipe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="rec-card-body">
+                  <span class="rec-card-tag">Skin &amp; Coat</span>
+                  <h4 class="rec-card-name">Wild-Caught Salmon Recipe</h4>
+                  <p class="rec-card-desc">
+                    Rich in omega-3s from wild Pacific salmon, with quinoa and kale.
+                  </p>
+                  <a href="product.html" class="btn btn-sm btn-outline">View Details &rarr;</a>
+                </div>
+              </article>
+              <article class="rec-card">
+                <div class="rec-card-img">
+                  <img
+                    src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&q=80&auto=format&fit=crop"
+                    alt="Grass-fed lamb recipe"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="rec-card-body">
+                  <span class="rec-card-tag">High Protein</span>
+                  <h4 class="rec-card-name">Grass-Fed Lamb Recipe</h4>
+                  <p class="rec-card-desc">
+                    Gentle on sensitive tummies, packed with grass-fed lamb and pumpkin.
+                  </p>
+                  <a href="product.html" class="btn btn-sm btn-outline">View Details &rarr;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="calc-disclaimer">
+            <p>
+              This calculator provides general guidelines. Consult your veterinarian for specific dietary advice.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">K</span>
+              <span class="logo-text">kindred</span>
+            </a>
+            <p class="footer-tagline">Real food for real companions.</p>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="foods.html">Our Foods</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="index.html#standards">Our Standards</a></li>
+                <li><a href="journal.html">Journal</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="index.html#faq">FAQ</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#stockists">Where to Buy</a></li>
+                <li><a href="calculator.html">Feeding Calculator</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Online Store &#8599;</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Subscribe &amp; Save &#8599;</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Kindred Pet Food Sdn Bhd. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+      (function () {
+        const form = document.getElementById('feedingCalcForm');
+        const results = document.getElementById('calcResults');
+        const resultNumber = document.getElementById('resultNumber');
+
+        // Activity multipliers
+        const activityMultipliers = {
+          'low': 0.8,
+          'moderate': 1.0,
+          'active': 1.2,
+          'very-active': 1.4
+        };
+
+        // Life stage base rates (grams per kg)
+        const dogBaseRates = {
+          'puppy': 30,
+          'adult': 20,
+          'senior': 18
+        };
+
+        const catBaseRate = 15;
+
+        function calculateFeeding(petType, weight, lifeStage, activityLevel) {
+          let base;
+          if (petType === 'cat') {
+            base = weight * catBaseRate;
+          } else {
+            base = weight * (dogBaseRates[lifeStage] || 20);
+          }
+          return Math.round(base * (activityMultipliers[activityLevel] || 1.0));
+        }
+
+        function animateNumber(target, duration) {
+          const start = 0;
+          const startTime = performance.now();
+
+          function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Ease out quart
+            const eased = 1 - Math.pow(1 - progress, 4);
+            const current = Math.round(start + (target - start) * eased);
+
+            resultNumber.textContent = current;
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            }
+          }
+
+          requestAnimationFrame(update);
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const petType = document.querySelector('input[name="petType"]:checked').value;
+          const weight = parseFloat(document.getElementById('petWeight').value);
+          const lifeStage = document.getElementById('lifeStage').value;
+          const activityLevel = document.getElementById('activityLevel').value;
+
+          // Validation
+          if (!weight || weight <= 0) {
+            document.getElementById('petWeight').focus();
+            return;
+          }
+          if (!lifeStage) {
+            document.getElementById('lifeStage').focus();
+            return;
+          }
+          if (!activityLevel) {
+            document.getElementById('activityLevel').focus();
+            return;
+          }
+
+          const grams = calculateFeeding(petType, weight, lifeStage, activityLevel);
+
+          // Show results
+          results.classList.add('visible');
+          animateNumber(grams, 1200);
+
+          // Scroll to results
+          setTimeout(function () {
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        });
+      })();
+    </script>
+  </body>
+</html>

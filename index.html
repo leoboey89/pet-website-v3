@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kindred — Real Food for Real Companions</title>
+    <meta
+      name="description"
+      content="Premium slow-baked pet food made with real ingredients. Kindred believes every pet deserves food that's crafted with care, not mass-produced."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Cursor follower -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Grain overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-logo">
+          <span class="preloader-k">K</span>
+          <span class="preloader-text">indred</span>
+        </div>
+        <div class="preloader-bar">
+          <div class="preloader-progress" id="preloaderProgress"></div>
+        </div>
+        <p class="preloader-tagline">Real food for real companions</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+      <!-- Announcement bar -->
+      <div class="announcement-bar">
+        <p>
+          Free delivery over RM 80 on our shop
+          <a href="https://shop.kindred.my" target="_blank" rel="noopener"
+            >Shop now &#8599;</a
+          >
+        </p>
+      </div>
+      <nav class="nav">
+        <a href="/" class="nav-logo">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">kindred</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="foods.html" class="nav-link" data-magnetic>Our Foods</a></li>
+          <li><a href="story.html" class="nav-link" data-magnetic>Our Story</a></li>
+          <li>
+            <a href="#standards" class="nav-link" data-magnetic>Standards</a>
+          </li>
+          <li><a href="journal.html" class="nav-link" data-magnetic>Journal</a></li>
+          <li>
+            <a href="#stockists" class="nav-link" data-magnetic>Where to Buy</a>
+          </li>
+          <li><a href="#contact" class="nav-link" data-magnetic>Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="lang-switch" data-magnetic>EN / 中文</button>
+          <a
+            href="https://shop.kindred.my"
+            class="nav-shop-btn"
+            target="_blank"
+            rel="noopener"
+            data-magnetic
+          >
+            Shop &#8599;
+          </a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <ul class="mobile-nav-links">
+          <li>
+            <a href="foods.html" class="mobile-link"
+              ><span class="mobile-link-num">01</span>Our Foods</a
+            >
+          </li>
+          <li>
+            <a href="story.html" class="mobile-link"
+              ><span class="mobile-link-num">02</span>Our Story</
+            >
+          </li>
+          <li>
+            <a href="#standards" class="mobile-link"
+              ><span class="mobile-link-num">03</span>Standards</a
+            >
+          </li>
+          <li>
+            <a href="journal.html" class="mobile-link"
+              ><span class="mobile-link-num">04</span>Journal</a
+            >
+          </li>
+          <li>
+            <a href="#stockists" class="mobile-link"
+              ><span class="mobile-link-num">05</span>Where to Buy</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="mobile-link"
+              ><span class="mobile-link-num">06</span>Contact</a
+            >
+          </li>
+        </ul>
+        <div class="mobile-menu-footer">
+          <a
+            href="https://shop.kindred.my"
+            class="mobile-shop-btn"
+            target="_blank"
+            rel="noopener"
+            >Visit Shop &#8599;</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ========== HERO ========== -->
+      <section class="hero" id="hero">
+        <div class="hero-bg">
+          <div class="hero-gradient"></div>
+          <div class="hero-shapes">
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-up">
+            <span class="eyebrow-line"></span>
+            <span>Premium Pet Nutrition</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-line reveal-up"
+              ><span class="hero-word">Real</span>
+              <span class="hero-word">food</span></span
+            >
+            <span class="hero-line reveal-up"
+              ><span class="hero-word">for</span>
+              <span class="hero-word italic">real</span></span
+            >
+            <span class="hero-line reveal-up"
+              ><span class="hero-word">companions.</span></span
+            >
+          </h1>
+          <p class="hero-subtitle reveal-up">
+            Slow-baked in small batches with ingredients you can see, smell, and
+            trust. Because your pet deserves better than processed pellets.
+          </p>
+          <div class="hero-actions reveal-up">
+            <a href="foods.html" class="btn btn-primary" data-magnetic>
+              <span>Explore Our Foods</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="story.html" class="btn btn-ghost" data-magnetic>
+              <span>Our Story</span>
+            </a>
+          </div>
+          <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+        <!-- Hero image collage -->
+        <div class="hero-visual">
+          <div class="hero-img-main parallax-element" data-speed="0.05">
+            <div class="img-container">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80&auto=format&fit=crop" alt="Fresh natural ingredients for pet food" loading="eager">
+            </div>
+          </div>
+          <div class="hero-img-secondary parallax-element" data-speed="0.1">
+            <div class="img-container">
+              <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80&auto=format&fit=crop" alt="Happy golden retriever" loading="eager">
+            </div>
+          </div>
+          <div class="hero-img-accent parallax-element" data-speed="0.15">
+            <div class="img-container">
+              <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&q=80&auto=format&fit=crop" alt="Happy dog portrait" loading="eager">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CATEGORY NAV ========== -->
+      <section class="categories" id="foods">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label reveal-up">Our Foods</span>
+            <h2 class="section-title reveal-up">
+              Crafted for every <em>stage</em> of life
+            </h2>
+            <p class="section-desc reveal-up">
+              Each recipe is slow-baked to lock in nutrients and flavour, using
+              only ingredients we'd eat ourselves.
+            </p>
+          </div>
+          <div class="category-grid">
+            <a href="foods.html" class="category-card reveal-up">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=500&q=80&auto=format&fit=crop" alt="Premium dry dog food" loading="lazy">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Dry Food</h3>
+                <p class="category-count">6 recipes</p>
+              </div>
+              <div class="category-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </a>
+            <a href="foods.html" class="category-card reveal-up">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?w=500&q=80&auto=format&fit=crop" alt="Freeze-dried raw pet food" loading="lazy">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Freeze-Dried</h3>
+                <p class="category-count">4 recipes</p>
+              </div>
+              <div class="category-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </a>
+            <a href="foods.html" class="category-card reveal-up">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1582798358481-d199fb7347bb?w=500&q=80&auto=format&fit=crop" alt="Natural dog treats" loading="lazy">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Treats</h3>
+                <p class="category-count">3 recipes</p>
+              </div>
+              <div class="category-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </a>
+            <a href="foods.html" class="category-card reveal-up">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=500&q=80&auto=format&fit=crop" alt="Natural pet supplements" loading="lazy">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Supplements</h3>
+                <p class="category-count">2 products</p>
+              </div>
+              <div class="category-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FEATURED PRODUCTS ========== -->
+      <section class="featured-products" id="products">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label reveal-up">Featured</span>
+            <h2 class="section-title reveal-up">
+              Loved by pets. <em>Trusted</em> by owners.
+            </h2>
+          </div>
+          <div class="products-grid">
+            <article class="product-card reveal-up">
+              <div class="product-badge badge-bestseller">Best Seller</div>
+              <div class="product-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600&q=80&auto=format&fit=crop" alt="Free-range duck recipe dog food" loading="lazy">
+                </div>
+                <div class="product-hover-info">
+                  <span>Duck + Sweet Potato + Blueberry</span>
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-tags">
+                  <span class="tag">All Life Stages</span>
+                  <span class="tag">Grain-Free</span>
+                </div>
+                <h3 class="product-name">Free-Range Duck Recipe</h3>
+                <p class="product-excerpt">
+                  Slow-baked with New Zealand duck, sweet potato, and wild
+                  blueberries for a complete, balanced meal.
+                </p>
+                <div class="product-sizes">
+                  <span>1.5kg</span>
+                  <span>4.8kg</span>
+                  <span>14.4kg</span>
+                </div>
+                <div class="product-actions">
+                  <a href="product.html" class="btn btn-sm btn-outline"
+                    >View Details &rarr;</a
+                  >
+                  <a
+                    href="https://shop.kindred.my"
+                    class="btn btn-sm btn-dark"
+                    target="_blank"
+                    rel="noopener"
+                    >Shop &#8599;</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="product-card reveal-up">
+              <div class="product-badge badge-new">New</div>
+              <div class="product-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80&auto=format&fit=crop" alt="Wild-caught salmon recipe dog food" loading="lazy">
+                </div>
+                <div class="product-hover-info">
+                  <span>Wild Salmon + Quinoa + Kale</span>
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-tags">
+                  <span class="tag">Adult</span>
+                  <span class="tag">Skin & Coat</span>
+                </div>
+                <h3 class="product-name">Wild-Caught Salmon Recipe</h3>
+                <p class="product-excerpt">
+                  Rich in omega-3s from wild Pacific salmon, with quinoa and
+                  kale for optimal skin and coat health.
+                </p>
+                <div class="product-sizes">
+                  <span>1.5kg</span>
+                  <span>4.8kg</span>
+                </div>
+                <div class="product-actions">
+                  <a href="product.html" class="btn btn-sm btn-outline"
+                    >View Details &rarr;</a
+                  >
+                  <a
+                    href="https://shop.kindred.my"
+                    class="btn btn-sm btn-dark"
+                    target="_blank"
+                    rel="noopener"
+                    >Shop &#8599;</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="product-card reveal-up">
+              <div class="product-badge badge-pick">Editor's Pick</div>
+              <div class="product-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1546527868-ccb7ee7dfa6a?w=600&q=80&auto=format&fit=crop" alt="Grass-fed lamb recipe for puppies" loading="lazy">
+                </div>
+                <div class="product-hover-info">
+                  <span>Grass-Fed Lamb + Pumpkin + Rosemary</span>
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-tags">
+                  <span class="tag">Puppy</span>
+                  <span class="tag">High Protein</span>
+                </div>
+                <h3 class="product-name">Grass-Fed Lamb Recipe</h3>
+                <p class="product-excerpt">
+                  Gentle on sensitive tummies, packed with grass-fed lamb
+                  protein and pumpkin for growing puppies.
+                </p>
+                <div class="product-sizes">
+                  <span>1.5kg</span>
+                  <span>4.8kg</span>
+                  <span>14.4kg</span>
+                </div>
+                <div class="product-actions">
+                  <a href="product.html" class="btn btn-sm btn-outline"
+                    >View Details &rarr;</a
+                  >
+                  <a
+                    href="https://shop.kindred.my"
+                    class="btn btn-sm btn-dark"
+                    target="_blank"
+                    rel="noopener"
+                    >Shop &#8599;</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MARQUEE STRIP ========== -->
+      <section class="marquee-section">
+        <div class="marquee">
+          <div class="marquee-track">
+            <span class="marquee-item">Slow Baked</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Real Ingredients</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">No Fillers</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Vet Approved</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Small Batch</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Human Grade</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Slow Baked</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Real Ingredients</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">No Fillers</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Vet Approved</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Small Batch</span>
+            <span class="marquee-dot">&bull;</span>
+            <span class="marquee-item">Human Grade</span>
+            <span class="marquee-dot">&bull;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== STANDARDS (DARK SECTION) ========== -->
+      <section class="standards" id="standards">
+        <div class="container">
+          <div class="section-header light">
+            <span class="section-label reveal-up">Our Standards</span>
+            <h2 class="section-title reveal-up">
+              What we <em>promise</em>, every batch.
+            </h2>
+          </div>
+          <div class="standards-grid">
+            <div class="standard-card reveal-up" data-count="01">
+              <div class="standard-number">
+                <span class="counter" data-target="100">0</span><span>%</span>
+              </div>
+              <h3>Human-Grade Ingredients</h3>
+              <p>
+                Every ingredient in our recipes is sourced from suppliers
+                certified for human food production. If we wouldn't eat it, we
+                won't feed it.
+              </p>
+            </div>
+            <div class="standard-card reveal-up" data-count="02">
+              <div class="standard-number">
+                <span class="counter" data-target="0">0</span>
+              </div>
+              <h3>Zero Artificial Additives</h3>
+              <p>
+                No artificial colours, flavours, or preservatives. No meat meal.
+                No by-products. Just real food, slow-baked to perfection.
+              </p>
+            </div>
+            <div class="standard-card reveal-up" data-count="03">
+              <div class="standard-number">
+                <span class="counter" data-target="48">0</span><span>hrs</span>
+              </div>
+              <h3>Slow-Baked Process</h3>
+              <p>
+                Our unique slow-baking process takes up to 48 hours, locking in
+                nutrients and creating a texture dogs genuinely love.
+              </p>
+            </div>
+            <div class="standard-card reveal-up" data-count="04">
+              <div class="standard-number">
+                <span class="counter" data-target="15">0</span><span>+</span>
+              </div>
+              <h3>Recipes & Counting</h3>
+              <p>
+                From puppy to senior, grain-free to functional blends, our
+                growing range ensures there's a perfect match for every pet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== OUR STORY ========== -->
+      <section class="story" id="story">
+        <div class="container">
+          <div class="story-layout">
+            <div class="story-visual">
+              <div class="story-img-wrapper parallax-element" data-speed="0.08">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=800&q=80&auto=format&fit=crop" alt="Pet owner bonding with their dog" loading="lazy">
+                </div>
+              </div>
+              <div class="story-img-accent parallax-element" data-speed="0.12">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80&auto=format&fit=crop" alt="Professional kitchen food preparation" loading="lazy">
+                </div>
+              </div>
+            </div>
+            <div class="story-content">
+              <span class="section-label reveal-up">Our Story</span>
+              <h2 class="story-title reveal-up">
+                It started with one <em>stubborn</em> eater.
+              </h2>
+              <div class="story-text">
+                <p class="reveal-up">
+                  When our founder's rescue dog refused yet another bag of
+                  commercial kibble, it sparked a question: what if we made pet
+                  food the way we make our own meals?
+                </p>
+                <p class="reveal-up">
+                  That question became Kindred &mdash; a small-batch pet food
+                  company that slow-bakes every recipe with real, visible
+                  ingredients. No mystery powders. No industrial shortcuts. Just
+                  honest food for the animals who make our lives whole.
+                </p>
+                <p class="reveal-up">
+                  Today, Kindred feeds thousands of happy pets across Malaysia,
+                  and we're just getting started.
+                </p>
+              </div>
+              <a href="story.html" class="text-link reveal-up" data-magnetic>
+                <span>Read the full story</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== HOW IT'S MADE (Horizontal Scroll) ========== -->
+      <section class="how-made" id="how-made">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label reveal-up">How It's Made</span>
+            <h2 class="section-title reveal-up">
+              From farm to <em>bowl</em>, with care.
+            </h2>
+          </div>
+        </div>
+        <div class="how-made-track-wrapper">
+          <div class="how-made-track" id="howMadeTrack">
+            <div class="process-card">
+              <div class="process-number">01</div>
+              <div class="process-visual">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80&auto=format&fit=crop" alt="Ethical farm sourcing" loading="lazy">
+                </div>
+              </div>
+              <h3>Ethical Sourcing</h3>
+              <p>
+                We partner with certified farms for free-range meats,
+                sustainable fisheries for wild-caught fish, and local growers
+                for seasonal produce.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-number">02</div>
+              <div class="process-visual">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80&auto=format&fit=crop" alt="Hand preparation of fresh ingredients" loading="lazy">
+                </div>
+              </div>
+              <h3>Hand Preparation</h3>
+              <p>
+                Ingredients are washed, trimmed, and prepped by hand in our
+                kitchen. Every batch is weighed precisely to recipe
+                specifications.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-number">03</div>
+              <div class="process-visual">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80&auto=format&fit=crop" alt="Slow baking process in oven" loading="lazy">
+                </div>
+              </div>
+              <h3>Slow Baking</h3>
+              <p>
+                Our signature low-temperature baking process runs up to 48
+                hours, gently drying and cooking the food to preserve nutrients
+                and develop rich flavour.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-number">04</div>
+              <div class="process-visual">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&q=80&auto=format&fit=crop" alt="Quality testing in laboratory" loading="lazy">
+                </div>
+              </div>
+              <h3>Quality Testing</h3>
+              <p>
+                Every batch is tested for nutritional content, moisture levels,
+                and safety before it's approved. We keep samples from every
+                production run.
+              </p>
+            </div>
+            <div class="process-card">
+              <div class="process-number">05</div>
+              <div class="process-visual">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80&auto=format&fit=crop" alt="Fresh product packaging" loading="lazy">
+                </div>
+              </div>
+              <h3>Fresh Packaging</h3>
+              <p>
+                Sealed in resealable, nitrogen-flushed bags to lock in
+                freshness. Our packaging is made from recyclable materials
+                wherever possible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== JOURNAL ========== -->
+      <section class="journal" id="journal">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-label reveal-up">Journal</span>
+              <h2 class="section-title reveal-up">
+                Stories, tips & <em>insights</em>
+              </h2>
+            </div>
+            <a href="journal.html" class="text-link reveal-up" data-magnetic>
+              <span>View all articles</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="journal-grid">
+            <a href="article.html" class="journal-card journal-featured reveal-up">
+              <div class="journal-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=800&q=80&auto=format&fit=crop" alt="Dog enjoying nutritious meal" loading="lazy">
+                </div>
+              </div>
+              <div class="journal-content">
+                <span class="journal-category">Nutrition</span>
+                <h3 class="journal-title">
+                  Why Slow-Baking Makes All the Difference
+                </h3>
+                <p class="journal-excerpt">
+                  Most commercial pet food is extruded at extreme temperatures,
+                  destroying nutrients. Here's why our 48-hour process produces
+                  a fundamentally different food.
+                </p>
+                <div class="journal-meta">
+                  <span>8 min read</span>
+                  <span>Mar 2026</span>
+                </div>
+              </div>
+            </a>
+            <a href="article.html" class="journal-card reveal-up">
+              <div class="journal-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&q=80&auto=format&fit=crop" alt="Fresh meat and vegetables ingredients" loading="lazy">
+                </div>
+              </div>
+              <div class="journal-content">
+                <span class="journal-category">Behind the Brand</span>
+                <h3 class="journal-title">
+                  Duck vs Chicken: Which Protein Is Right for Your Dog?
+                </h3>
+                <div class="journal-meta">
+                  <span>5 min read</span>
+                  <span>Feb 2026</span>
+                </div>
+              </div>
+            </a>
+            <a href="article.html" class="journal-card reveal-up">
+              <div class="journal-image">
+                <div class="img-container">
+                  <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80&auto=format&fit=crop" alt="Puppy eating from bowl" loading="lazy">
+                </div>
+              </div>
+              <div class="journal-content">
+                <span class="journal-category">Guides</span>
+                <h3 class="journal-title">
+                  How Much Should You Feed Your Puppy? A Complete Guide
+                </h3>
+                <div class="journal-meta">
+                  <span>6 min read</span>
+                  <span>Jan 2026</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FEEDING CALCULATOR TEASER ========== -->
+      <section class="calculator-teaser">
+        <div class="container">
+          <div class="calc-card reveal-up">
+            <div class="calc-content">
+              <span class="section-label">Feeding Calculator</span>
+              <h2 class="calc-title">Not sure how much to feed?</h2>
+              <p>
+                Enter your pet's weight, life stage, and activity level to get a
+                personalised daily feeding recommendation.
+              </p>
+              <a href="calculator.html" class="btn btn-primary" data-magnetic>
+                <span>Try the Calculator</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div class="calc-visual">
+              <div class="calc-icon-group">
+                <div class="calc-blob"></div>
+                <svg
+                  class="calc-icon"
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="16" y="8" width="48" height="64" rx="8" />
+                  <rect x="24" y="16" width="32" height="12" rx="2" />
+                  <circle cx="32" cy="40" r="4" />
+                  <circle cx="48" cy="40" r="4" />
+                  <circle cx="32" cy="56" r="4" />
+                  <circle cx="48" cy="56" r="4" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== WHERE TO BUY ========== -->
+      <section class="stockists" id="stockists">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label reveal-up">Where to Buy</span>
+            <h2 class="section-title reveal-up">
+              Find Kindred <em>near you</em>
+            </h2>
+          </div>
+          <div class="stockists-layout">
+            <!-- Online CTA -->
+            <div class="stockist-online reveal-up">
+              <div class="online-card">
+                <div class="online-badge">Online Store</div>
+                <h3>Shop the full range online</h3>
+                <p>
+                  Free delivery over RM 80. Subscribe & Save for 15% off every
+                  order.
+                </p>
+                <a
+                  href="https://shop.kindred.my"
+                  class="btn btn-primary btn-lg"
+                  target="_blank"
+                  rel="noopener"
+                  data-magnetic
+                >
+                  <span>Visit shop.kindred.my</span>
+                  <span class="btn-arrow">&#8599;</span>
+                </a>
+              </div>
+            </div>
+            <!-- Physical stockists -->
+            <div class="stockist-list">
+              <h3 class="stockist-heading reveal-up">Physical Stockists</h3>
+              <div class="stockist-filters reveal-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="kl">
+                  Kuala Lumpur
+                </button>
+                <button class="filter-btn" data-filter="selangor">
+                  Selangor
+                </button>
+                <button class="filter-btn" data-filter="penang">Penang</button>
+                <button class="filter-btn" data-filter="johor">Johor</button>
+              </div>
+              <div class="stockist-grid">
+                <div class="stockist-card reveal-up" data-region="kl">
+                  <h4>PetLovers Centre</h4>
+                  <p class="stockist-type">Pet Store</p>
+                  <p class="stockist-address">
+                    Lot 3.12, Pavilion KL, Bukit Bintang
+                  </p>
+                  <span class="stockist-tag">Full range</span>
+                </div>
+                <div class="stockist-card reveal-up" data-region="kl">
+                  <h4>The Pet Safari</h4>
+                  <p class="stockist-type">Pet Store</p>
+                  <p class="stockist-address">
+                    G-01, The Gardens Mall, Mid Valley
+                  </p>
+                  <span class="stockist-tag">Dry food + Treats</span>
+                </div>
+                <div class="stockist-card reveal-up" data-region="selangor">
+                  <h4>Happy Tails Vet</h4>
+                  <p class="stockist-type">Veterinary Clinic</p>
+                  <p class="stockist-address">12, Jalan SS15/4, Subang Jaya</p>
+                  <span class="stockist-tag">Full range</span>
+                </div>
+                <div class="stockist-card reveal-up" data-region="selangor">
+                  <h4>PetPlanet</h4>
+                  <p class="stockist-type">Pet Store</p>
+                  <p class="stockist-address">Sunway Pyramid, LG2.108</p>
+                  <span class="stockist-tag">Dry food</span>
+                </div>
+                <div class="stockist-card reveal-up" data-region="penang">
+                  <h4>Furry Friends</h4>
+                  <p class="stockist-type">Pet Store</p>
+                  <p class="stockist-address">Gurney Plaza, 170-03-67</p>
+                  <span class="stockist-tag">Full range</span>
+                </div>
+                <div class="stockist-card reveal-up" data-region="johor">
+                  <h4>PawPrint JB</h4>
+                  <p class="stockist-type">Pet Store</p>
+                  <p class="stockist-address">
+                    City Square, L2-18, Johor Bahru
+                  </p>
+                  <span class="stockist-tag">Dry food + Treats</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FAQ ========== -->
+      <section class="faq" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-label reveal-up">FAQ</span>
+            <h2 class="section-title reveal-up">
+              Questions? We've got <em>answers</em>.
+            </h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item reveal-up">
+              <summary class="faq-question">
+                <span>What makes Kindred different from other pet foods?</span>
+                <div class="faq-icon"><span></span><span></span></div>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Every Kindred recipe is slow-baked for up to 48 hours using
+                  100% human-grade ingredients. Unlike extruded kibble, our
+                  process preserves nutrients and creates a texture that dogs
+                  genuinely enjoy. We use no artificial additives, no meat meal,
+                  and no by-products.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item reveal-up">
+              <summary class="faq-question">
+                <span>Where can I buy Kindred?</span>
+                <div class="faq-icon"><span></span><span></span></div>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  You can purchase our full range at
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >shop.kindred.my &#8599;</a
+                  >, or visit one of our physical stockists across Malaysia.
+                  Check our <a href="#stockists">Where to Buy</a> section for
+                  locations near you.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item reveal-up">
+              <summary class="faq-question">
+                <span>How do I transition my pet to Kindred?</span>
+                <div class="faq-icon"><span></span><span></span></div>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  We recommend a 7-10 day gradual transition. Start with 25%
+                  Kindred mixed with 75% current food, increasing the ratio
+                  every 2-3 days. This gentle approach helps your pet's
+                  digestive system adjust comfortably.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item reveal-up">
+              <summary class="faq-question">
+                <span>Is Kindred suitable for puppies?</span>
+                <div class="faq-icon"><span></span><span></span></div>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Yes! Our Grass-Fed Lamb Recipe is specifically formulated for
+                  puppies with higher protein and calcium content. We also offer
+                  All Life Stages recipes that are nutritionally complete for
+                  puppies, adults, and seniors.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item reveal-up">
+              <summary class="faq-question">
+                <span>Do you deliver across Malaysia?</span>
+                <div class="faq-icon"><span></span><span></span></div>
+              </summary>
+              <div class="faq-answer">
+                <p>
+                  Delivery details, pricing, and coverage are managed through
+                  our online shop. Visit
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >shop.kindred.my &#8599;</a
+                  >
+                  for the latest delivery information and free delivery
+                  thresholds.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== NEWSLETTER ========== -->
+      <section class="newsletter">
+        <div class="container">
+          <div class="newsletter-card reveal-up">
+            <div class="newsletter-content">
+              <h2>Stay in the loop</h2>
+              <p>
+                Nutrition tips, new recipe launches, and stories from the
+                Kindred community. No spam, ever.
+              </p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+              <div class="form-group">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  required
+                  aria-label="Email address"
+                />
+                <button type="submit" class="btn btn-primary" data-magnetic>
+                  <span>Subscribe</span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <p class="form-note">
+                By subscribing, you agree to our privacy policy. Unsubscribe
+                anytime.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CONTACT ========== -->
+      <section class="contact" id="contact">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info">
+              <span class="section-label reveal-up">Contact</span>
+              <h2 class="section-title reveal-up">Let's <em>talk</em>.</h2>
+              <p class="reveal-up">
+                Have a question about our food, need help choosing the right
+                recipe, or want to stock Kindred? We'd love to hear from you.
+              </p>
+              <div class="contact-details reveal-up">
+                <a href="mailto:hello@kindred.my" class="contact-link">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M2 5l8 5 8-5M2 5v10h16V5H2z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  hello@kindred.my
+                </a>
+                <a
+                  href="https://wa.me/60123456789"
+                  class="contact-link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M17 10a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3l2 1"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+              <div class="social-links reveal-up">
+                <a
+                  href="#"
+                  class="social-link"
+                  data-magnetic
+                  aria-label="Instagram"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect
+                      x="2"
+                      y="2"
+                      width="16"
+                      height="16"
+                      rx="4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="14.5" cy="5.5" r="1" fill="currentColor" />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  data-magnetic
+                  aria-label="Facebook"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M12 2v4h2l1-4h-3zM8 20V10H5V7h3V5a4 4 0 014-4h3v4h-2a1 1 0 00-1 1v1h3l-1 3h-2v10H8z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  data-magnetic
+                  aria-label="TikTok"
+                >
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 2v12a3 3 0 11-3-3M13 2a4 4 0 004 4"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <form class="contact-form reveal-up" id="contactForm">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="type">I'm reaching out about...</label>
+                <select id="type" name="type">
+                  <option value="general">General question</option>
+                  <option value="product">Product inquiry</option>
+                  <option value="stockist">Becoming a stockist</option>
+                  <option value="media">Press & media</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" data-magnetic>
+                <span>Send Message</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4 10h12m0 0l-4-4m4 4l-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo">
+              <span class="logo-mark">K</span>
+              <span class="logo-text">kindred</span>
+            </a>
+            <p class="footer-tagline">Real food for real companions.</p>
+          </div>
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="foods.html">Our Foods</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="#standards">Our Standards</a></li>
+                <li><a href="journal.html">Journal</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#stockists">Where to Buy</a></li>
+                <li><a href="calculator.html">Feeding Calculator</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Online Store &#8599;</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://shop.kindred.my"
+                    target="_blank"
+                    rel="noopener"
+                    >Subscribe & Save &#8599;</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Kindred Pet Food Sdn Bhd. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
